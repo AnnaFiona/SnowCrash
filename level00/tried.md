@@ -2,6 +2,9 @@
 
 level01 key: f2av5il02puano7naaf6adaf3a
 
+# solving strategy:
+In /opt/snowcrash/level00/ is an executable named hiro. We scp'd it and decompiled it with Ghidra. Inside the decompiled file is a "FUNCTION" section. In that (pretty far down) is a section where you can read all output for commands you can enter inside the shell that opens when you run the program. Among this is the key in plain text.
+
 
 
 ## leads:
