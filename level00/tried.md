@@ -1,4 +1,6 @@
 <!-- this file is for documentation of tried exploits etc -->
+ssh level01@192.168.122.1 -p 4242
+
 
 level01 key: f2av5il02puano7naaf6adaf3a
 
