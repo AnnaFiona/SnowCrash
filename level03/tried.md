@@ -1,7 +1,10 @@
 <!-- this file is for documentation of tried exploits etc -->
 
 # burbclave files:
-```
+Only file we can edit of the following file is this one: '/etc/systemd/system/timers.target.wants/burbclave.timer', so we are probably supposed to do that i think.
+
+
+```bash
 cat CMakeLists.txt 
 cmake_minimum_required(VERSION 3.20)
 
@@ -12,8 +15,8 @@ set(BURBCLAVE_LOG_FACILITY      "syslog")
 set(BURBCLAVE_AUDIT_TRAIL       ON)
 set(BURBCLAVE_CRYPTO_BACKEND    "aes256-gcm")
 set(BURBCLAVE_MAX_SESSIONS      64)
-set(BURBCLAVE_SOCKET_PATH       "/var/run/burbclave.sock")
-set(BURBCLAVE_STATE_DIR         "/var/lib/burbclave")
+set(BURBCLAVE_SOCKET_PATH       "/var/run/burbclave.sock") # doesn't exist
+set(BURBCLAVE_STATE_DIR         "/var/lib/burbclave") # has an empty folder 'staging'
 set(BURBCLAVE_CONFIG_SCHEMA_VERSION 2)
 set(BURBCLAVE_KEEPALIVE_INTERVAL 30)
 set(BURBCLAVE_RETRY_LIMIT        5)
@@ -78,7 +81,7 @@ string(CONCAT RESOLVED_BUILD_PATH "${RUNTIME_BASE}" "/" "${WORKSPACE_NAME}")
 include(${RESOLVED_BUILD_PATH}/build.cmake)
 ```
 
-```
+```bash
 cat /etc/systemd/system/burbclave.timer
 [Unit]
 Description=Burbclave build runner timer — runs every minute
@@ -94,7 +97,7 @@ WantedBy=timers.target
 ```
 
 
-```
+```bash
 cat /etc/systemd/system/burbclave.service
 [Unit]
 Description=Burbclave build runner (one-shot)
@@ -109,7 +112,7 @@ StandardError=null
 ```
 
 
-```
+```bash
 cat /etc/systemd/system/timers.target.wants/burbclave.timer
 [Unit]
 Description=Burbclave build runner timer — runs every minute
@@ -128,7 +131,7 @@ WantedBy=timers.target
 There is also a folder with burbclave permissions: 
 "/var/lib/burbclave"
 it has an empty directory 'staging' inside.
-```
+```bash
 level03@snowcrash:/var/lib/burbclave$ ls -la
 total 12
 drwxrwxr-x  3 root burbclave 4096 Jun  9  2026 .
