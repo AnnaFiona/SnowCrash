@@ -13,3 +13,9 @@ CMD: /opt/snowcrash/level02/kourier
 
 With `find / -user flag02 2> /dev/null` you can see many files that seem all related to that process.
 
+# Solution
+
+```
+cat /tmp/kourier_delivery.tmp
+```
+
