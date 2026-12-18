@@ -1,7 +1,6 @@
 <!-- this file is for documentation of tried exploits etc -->
 
 # burbclave files:
-Only file we can edit of the following file is this one: '/etc/systemd/system/timers.target.wants/burbclave.timer', so we are probably supposed to do that i think.
 
 
 ```bash
