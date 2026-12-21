@@ -15,3 +15,10 @@ drwxrwxr-x 2 root   babel 4096 Jun  9  2026 .
 drwxr-xr-x 3 flag04 root  4096 Jun  9  2026 ..
 -rw-rw-r-- 1 root   babel 4763 Jun  9  2026 template.m4
 ```
+
+# Solution
+
+Use `include()` in the m4 template to read the flag file:
+1. Replace the file at `/var/lib/babel/templates/template.m4` with the version in this repo.
+2. Wait until the services runs again.
+3. Read `/var/lib/babel/output.conf`
